@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <style>
+        :root {
+            --primary-color: #6c5ce7;     /* Roxo claro */
+            --secondary-color: #a29bfe;   /* Roxo pastel */
+            --accent-color: #00cec9;      /* Turquesa */
+            --text-color: #dfe6e9;        /* Branco gelo */
+            --dark-color: #2d3436;        /* Preto azulado */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: url('https://images.unsplash.com/photo-1514565131-fce0801e5785?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80') no-repeat center center fixed;
+            background-size: cover;
+            height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Efeito de chuva */
+        .rain {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: url('https://www.freepnglogos.com/uploads/rain-png/rain-png-transparent-png-pictures-icons-and-png-40.png');
+            animation: rain 0.5s linear infinite;
+            opacity: 0.5;
+            z-index: 1;
+        }
+
+        @keyframes rain {
+            0% { background-position: 0% 0%; }
+            100% { background-position: 20% 100%; }
+        }
+
+        /* Efeito de gotas na tela */
+        .drops {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+        }
+
+        .drop {
+            position: absolute;
+            width: 2px;
+            height: 10px;
+            background: rgba(255, 255, 255, 0.4);
+            border-radius: 0 0 5px 5px;
+            animation: drop 2s linear infinite;
+        }
+
+        @keyframes drop {
+            0% { transform: translateY(-100px); opacity: 1; }
+            80% { opacity: 0.8; }
+            100% { transform: translateY(100vh); opacity: 0; }
+        }
+
+        .login-container {
+            background: rgba(45, 52, 54, 0.7); 
+            backdrop-filter: blur(10px);
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            width: 90%;
+            max-width: 400px;
+            position: relative;
+            z-index: 10;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 270px;
+            margin-left: 720px;
+        }
+
+        h1 {
+            color: var(--text-color);
+            text-align: center;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .login-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        label {
+            color: var(--text-color);
+            font-weight: 500;
+        }
+
+        input {
+            padding: 12px 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s;
+            color: var(--text-color);
+        }
+
+        input::placeholder {
+            color: rgba(223, 230, 233, 0.6);
+        }
+
+        input:focus {
+            border-color: var(--accent-color);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(0, 206, 201, 0.3);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        /* NOVOS ESTILOS PARA BOTÕES */
+        .btn-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 2rem;
+        }
+
+        .btn-entrar {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            padding: 13px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-align: center;
+        }
+
+        .btn-voltar {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: 1px solid var(--primary-color);
+            padding: 13px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+            text-decoration: none;
+            display: block;
+        }
+
+        .btn-entrar:hover, .btn-voltar:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .login-container::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, 
+                var(--accent-color), 
+                var(--secondary-color),
+                var(--accent-color));
+            background-size: 400%;
+            border-radius: 15px;
+            z-index: -1;
+            opacity: 0;
+            transition: 0.5s;
+            animation: animate 20s infinite linear;
+        }
+
+        .login-container:hover::before {
+            opacity: 0.3;
+        }
+
+        @keyframes animate {
+            0% { background-position: 0 0; }
+            50% { background-position: 400% 0; }
+            100% { background-position: 0 0; }
+        }
+    </style>
+</head>
+<body>
+    <div class="rain"></div>
+    <div class="drops" id="drops"></div>
+    
+    <div class="login-container">
+        <h1>Login</h1>
+        <form class="login-form">
+            <div class="input-group">
+                <label for="usuario">Usuário</label>
+                <input type="text" id="usuario" placeholder="Digite seu usuário">
+            </div>
+            
+            <div class="input-group">
+                <label for="senha">Senha</label>
+                <input type="password" id="senha" placeholder="Digite sua senha">
+            </div>
+            
+            <div class="btn-container">
+                <button type="submit" class="btn-entrar">ENTRAR</button>
+                <a href="opa.html" class="btn-voltar">VOLTAR</a>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        const dropsContainer = document.getElementById('drops');
+        const dropsCount = 100;
+        
+        for (let i = 0; i < dropsCount; i++) {
+            const drop = document.createElement('div');
+            drop.classList.add('drop');
+            
+            drop.style.left = `${Math.random() * 100}%`;
+            drop.style.top = `${Math.random() * -100}px`;
+            
+            const size = Math.random() * 3 + 1;
+            drop.style.width = `${size}px`;
+            drop.style.height = `${size * 5}px`;
+            
+            drop.style.animationDelay = `${Math.random() * 2}s`;
+            drop.style.animationDuration = `${Math.random() * 1 + 1}s`;
+            
+            dropsContainer.appendChild(drop);
+        }
+    </script>
+</body>
+</html>

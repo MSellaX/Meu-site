@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sobre Nós - NeonFront</title>
+    <style>
+        :root {
+            --primary-color: #6c5ce7;     /* Roxo profissional */
+            --secondary-color: #a29bfe;   /* Roxo mais claro */
+            --accent-color: #00cec9;      /* Destaque turquesa */
+            --text-color: #2d3436;       /* Cor do texto */
+            --light-bg: rgba(248, 249, 250, 0.93); /* Fundo do container */
+            --code-bg: #011627;          /* Cor de fundo do código */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Fira Code', 'Segoe UI', monospace;
+        }
+
+        body {
+            background: 
+                linear-gradient(rgba(255,255,255,0.7), rgba(255,255,255,0.7)),
+                url('https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') center/cover fixed;
+            min-height: 100vh;
+            color: var(--text-color);
+            line-height: 1.6;
+            padding: 0;
+        }
+
+        nav {
+            background: rgba(45, 52, 54, 0.9);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-logo {
+            color: white;
+            font-weight: 600;
+            font-size: 1.2rem;
+            text-decoration: none;
+        }
+
+        .nav-logo span {
+            color: var(--accent-color);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .nav-link {
+            color: #dfe6e9;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-weight: 500;
+        }
+
+        .nav-link:hover {
+            color: var(--accent-color);
+        }
+
+        .about-container {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 2.5rem;
+            background: var(--light-bg);
+            border-radius: 10px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(108, 92, 231, 0.2);
+        }
+
+        .about-container::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            right: -50px;
+            width: 150px;
+            height: 150px;
+            background: var(--accent-color);
+            filter: blur(60px);
+            z-index: -1;
+            opacity: 0.15;
+        }
+
+        .about-container::after {
+            content: '';
+            position: absolute;
+            bottom: -50px;
+            left: -50px;
+            width: 150px;
+            height: 150px;
+            background: var(--primary-color);
+            filter: blur(60px);
+            z-index: -1;
+            opacity: 0.15;
+        }
+
+        h1 {
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            font-size: 2.3rem;
+            position: relative;
+            font-weight: 600;
+        }
+
+        h1::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 70px;
+            height: 3px;
+            background: var(--accent-color);
+            border-radius: 3px;
+        }
+
+        p {
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+            line-height: 1.7;
+        }
+
+        .highlight {
+            color: var(--primary-color);
+            font-weight: 500;
+        }
+
+        .code-snippet {
+            background: var(--code-bg);
+            color: #d6deeb;
+            padding: 1.5rem;
+            border-radius: 8px;
+            font-family: 'Fira Code', monospace;
+            margin: 2rem 0;
+            overflow-x: auto;
+            border-left: 4px solid var(--accent-color);
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .team-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+            text-align: center;
+            border-top: 3px solid var(--secondary-color);
+        }
+
+        .team-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(108, 92, 231, 0.1);
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 0;
+            }
+            
+            nav {
+                flex-direction: column;
+                padding: 1rem;
+            }
+            
+            .nav-links {
+                margin-top: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .about-container {
+                margin: 1rem;
+                padding: 1.5rem;
+            }
+        }
+        
+        footer {
+            background: rgba(45, 52, 54, 0.9);
+            color: #dfe6e9;
+            padding: 1.5rem 2rem;
+            text-align: center;
+            margin-top: 3rem;
+            border-top: 1px solid rgba(108, 92, 231, 0.3);
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-link {
+            color: #a29bfe;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-link:hover {
+            color: #00cec9;
+            text-decoration: underline;
+        }
+
+        .copyright {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav>
+        <a href="#" class="nav-logo">Neon<span>Front</span></a>
+        <div class="nav-links">
+            <a href="opa.html" class="nav-link">Voltar</a>
+            <a href="login.html" class="nav-link">Login</a>
+            <a href="./sobrenos.html" class="nav-link">Sobre</a>
+            <a href="#" class="nav-link">Contato</a>
+        </div>
+    </nav>
+
+    <div class="about-container">
+        <h1>Sobre Nós</h1>
+        
+        <p>Bem-vindo à nossa página <span class="highlight">NeonFront</span>. Aqui você encontrará informações sobre nossa equipe, missão e visão.</p>
+        
+        <div class="code-snippet">
+            // Nossa filosofia de desenvolvimento<br>
+            if (inovação && qualidade) {<br>
+            &nbsp;&nbsp;criarProdutoExcepcional();<br>
+            }
+        </div>
+        
+        <p>Nossa equipe é composta por <span class="highlight">profissionais dedicados</span> que trabalham arduamente para oferecer a melhor experiência possível aos nossos usuários.</p>
+        
+        <div class="team-grid">
+            <div class="team-card">
+                <h3>Desenvolvedores</h3>
+                <p>Especialistas em criar soluções tecnológicas inovadoras</p>
+            </div>
+            <div class="team-card">
+                <h3>Designers</h3>
+                <p>Criando interfaces intuitivas e belas</p>
+            </div>
+            <div class="team-card">
+                <h3>Gestores</h3>
+                <p>Garantindo a excelência em cada projeto</p>
+            </div>
+        </div>
+        
+        <p>Nosso objetivo é criar um <span class="highlight">ambiente inclusivo e inovador</span>, onde todos possam se sentir valorizados e inspirados.</p>
+    </div>
+    <footer>
+        <p class="copyright">© 2023 NeonFront. Todos os direitos reservados.</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Início - NeonFront</title>
+    <style>
+        :root {
+            --primary-color: #6c5ce7;
+            --secondary-color: #a29bfe;
+            --accent-color: #00cec9;
+            --dark-bg: #e1e0f8;
+            --text-color: #2d3436;
+            --light-gray: #e9ecef;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Fira Code', 'Segoe UI', monospace;
+        }
+
+        body {
+            background: var(--dark-bg);
+            color: var(--text-color);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        nav {
+            background: rgba(45, 52, 54, 0.9);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-logo {
+            color: var(--accent-color);
+            font-weight: 700;
+            font-size: 1.5rem;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-logo span {
+            color: white;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 0;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--primary-color);
+        }
+
+        .nav-link.active {
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--primary-color);
+        }
+
+        .main-container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 2rem;
+        }
+
+        .hero-section {
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+            margin-bottom: 4rem;
+        }
+
+        .hero-text {
+            flex: 1;
+        }
+
+        .hero-image {
+            flex: 1;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary-color);
+            line-height: 1.2;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: var(--text-color);
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 1.8rem;
+            background: var(--primary-color);
+            color: white;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: var(--secondary-color);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(108, 92, 231, 0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .credits-section {
+            text-align: center;
+            margin: 3rem 0;
+            padding: 2rem;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .credits-title {
+            font-size: 1rem;
+            color: var(--text-color);
+            opacity: 0.7;
+            margin-bottom: 0.5rem;
+        }
+
+        .credits-names {
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: var(--primary-color);
+        }
+
+        footer {
+            background: white;
+            color: var(--text-color);
+            padding: 2rem;
+            text-align: center;
+            margin-top: 3rem;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+        }
+
+        .footer-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-link {
+            color: var(--text-color);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-link:hover {
+            color: var(--primary-color);
+        }
+
+        .copyright {
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                padding: 1rem;
+            }
+            
+            .nav-links {
+                margin-top: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero-section {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .btn-group {
+                justify-content: center;
+            }
+        }
+        .msg{
+            font-size: 3rem;
+            font-weight: 700;
+            border-right: 4px solid var(--primary-color);
+            width: 30ch;
+            overflow: hidden;
+            white-space: nowrap;
+            animation: blinkMarker 0.5s infinite, typing 5s infinite steps(30);
+        }
+
+        .msg span {
+            color: var(--primary-color);
+        }
+
+        @keyframes blinkMarker {
+            50% { border-right-color: transparent; }
+            100% { border-color: transparent; }
+        }
+
+        @keyframes typing {
+            0% {
+                width: 0;
+            }
+
+            40% {
+                width: 30ch;
+            }
+
+            60% {
+                width: 30ch;
+            }
+            
+
+            100% {
+                width: 0ch;
+            }
+        }  
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav>
+        <a href="#" class="nav-logo">
+                <path d="M12 2L3 7L12 12L21 7L12 2Z" fill="#6c5ce7"/>
+                <path d="M3 12L12 17L21 12" stroke="#6c5ce7" stroke-width="2"/>
+                <path d="M3 17L12 22L21 17" stroke="#6c5ce7" stroke-width="2"/>
+            </svg>
+            <span>Neon</span>Front
+        </a>
+        <div class="nav-links">
+            <a href="./opa.html" class="nav-link active">Início</a>
+            <a href="./sobrenos.html" class="nav-link">Sobre</a>
+            <a href="./sair.html" class="nav-link">Sair do site</a>
+        </div>
+    </nav>
+
+    <!-- Conteúdo principal -->
+    <div class="main-container">
+        <section class="hero-section">
+            <div class="hero-text">
+                <div class="msg">Faça<span> sites incríveis com </span>NeonFront</div>
+                <p class="subtitle">Soluções modernas e eficientes para seu projeto web</p>
+                <div class="btn-group">
+                    <a href="login.html" class="btn">Login</a>
+                    <a href="sobrenos.html" class="btn btn-outline">Sobre-nós</a>
+                </div>
+            </div>
+            
+        </section>
+
+        <section class="credits-section">
+            <p class="credits-title">quem deu uma ajudinha</p>
+            <p class="credits-names">Arthur e Daniel</p>
+        </section>
+    </div>
+
+    <footer>
+        <p class="copyright">© 2023 NeonFront. Todos os direitos reservados.</p>
+    </footer>
+</body>
+</html>
